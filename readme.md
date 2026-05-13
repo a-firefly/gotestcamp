@@ -1,0 +1,96 @@
+## 要点
+
+### 概念
+- 单元测试
+- 覆盖率测试
+- 性能测试
+- 集成测试
+- 测试样例
+
+### 测试命令
+> 说明：
+> - `-v` 输出详细日志；`-run`/`-bench` 接收正则，`^Name$` 表示精确匹配。
+> - 跑基准测试时强烈建议加 `-run=^$`，否则会先把所有单元测试也跑一遍。
+> - 单文件测试需要把"测试文件 + 被测源文件"一起列出，否则会因找不到符号而编译失败；更常用的方式是直接以包为单位执行。
+> - `-coverpkg=./...` 可让 A 包的测试统计 B 包代码的覆盖率，适合做整体项目覆盖率统计。
+
+#### 单元测试
+- 执行指定文件中的指定测试函数(单个、或一类函数)
+  ```bash
+  # 单个：精确匹配函数名（^$ 锚定）
+  go test -v -run ^TestAdd$ ./path/to/pkg
+  # 一类：使用正则匹配前缀
+  go test -v -run ^TestAdd ./path/to/pkg
+  # 指定单个文件 + 其依赖的被测文件一起编译运行
+  go test -v -run ^TestAdd$ ./path/to/pkg/foo_test.go ./path/to/pkg/foo.go
+  ```
+- 执行整个测试文件中的测试函数
+  ```bash
+  # 把测试文件和被测源文件一起传入
+  go test -v ./path/to/pkg/foo_test.go ./path/to/pkg/foo.go
+  ```
+- 执行整个包下的所有测试函数
+  ```bash
+  go test -v ./path/to/pkg
+  ```
+- 执行整个项目中的所有测试函数
+  ```bash
+  go test -v ./...
+  ```
+
+#### 性能测试
+- 执行指定文件中的指定测试函数(单个、或一类函数)
+  ```bash
+  # 单个：精确匹配
+  go test -run=^$ -bench=^BenchmarkAdd$ -benchmem ./path/to/pkg
+  # 一类：正则匹配前缀
+  go test -run=^$ -bench=^BenchmarkAdd -benchmem ./path/to/pkg
+  ```
+- 执行整个测试文件中的测试函数
+  ```bash
+  go test -run=^$ -bench=. -benchmem ./path/to/pkg/foo_test.go ./path/to/pkg/foo.go
+  ```
+- 执行整个包下的所有测试函数
+  ```bash
+  go test -run=^$ -bench=. -benchmem ./path/to/pkg
+  ```
+- 执行整个项目中的所有测试函数
+  ```bash
+  go test -run=^$ -bench=. -benchmem ./...
+  ```
+
+#### 覆盖率测试
+- 指定文件的测试覆盖率
+  ```bash
+  # 把测试文件和被测源文件一起传入，并生成覆盖率文件
+  go test -cover -coverprofile=cover.out ./path/to/pkg/foo_test.go ./path/to/pkg/foo.go
+  # 查看每行覆盖详情（HTML）
+  go tool cover -html=cover.out
+  # 查看函数级覆盖详情
+  go tool cover -func=cover.out
+  ```
+- 指定包的测试覆盖率
+  ```bash
+  go test -cover -coverprofile=cover.out ./path/to/pkg
+  go tool cover -html=cover.out
+  ```
+- 整个项目的测试覆盖率
+  ```bash
+  # 统计当前包的覆盖率
+  go test -cover -coverprofile=cover.out ./...
+  # 跨包统计（被测代码可能在其它包中）
+  go test -coverpkg=./... -coverprofile=cover.out ./...
+  go tool cover -func=cover.out
+  ```
+- 有没有指定类型的测试覆盖率？
+  ```bash
+  # -covermode 可选三种统计方式
+  #   set    : 是否被执行过（默认）
+  #   count  : 每行被执行的次数
+  #   atomic : 与 count 类似，并发安全（用于含 -race 场景）
+  go test -covermode=set    -coverprofile=cover.out ./...
+  go test -covermode=count  -coverprofile=cover.out ./...
+  go test -covermode=atomic -coverprofile=cover.out -race ./...
+  ```
+
+#### 测试样例
