@@ -1,14 +1,25 @@
 package main
 
+import "strings"
+
 func main() {
-	println(addInt(1, 2))
-	println(addString("hello, ", "world!"))
+	println(AddInt(1, 2))
+	println(AddString("hello, ", "world!"))
 }
 
-func addInt(x, y int) int {
+func AddInt(x, y int) int {
 	return x + y
 }
 
-func addString(x, y string) string {
+// sdsf 师德师风
+func AddString(x, y string) string {
 	return x + y
+}
+
+func SubInt(x, y int) int {
+	return x - y
+}
+
+func SubString(x, y string) string {
+	return strings.ReplaceAll(x, y, "")
 }
