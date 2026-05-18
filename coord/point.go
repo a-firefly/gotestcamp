@@ -1,4 +1,4 @@
-package point
+package coordinate
 
 import "fmt"
 
@@ -18,7 +18,7 @@ func (p *Point) Translate(d int) {
 }
 
 func (p Point) String() string {
-	return  fmt.Sprintf("(%d, %d)", p.X, p.Y)
+	return fmt.Sprintf("(%d, %d)", p.X, p.Y)
 }
 
 func AddPoint(p1, p2 Point) Point {

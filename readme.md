@@ -9,12 +9,34 @@
 
 ### 测试命令
 
-go test + 执行对象
+## go test + 相对路径/包的导入路径
+- `go test`本质上是要测试 `package`
+- `go test 相对路径`要测试的是相对路径下的`package`
+- `go test 包的导入路径`要测试的是 `包的导入路径`所定位到的`package`
+
+
+相对路径：
+  - .
+  - ./coord
+  - ./...
+包的导入路径：
+  - github/tzt/testagain
+  - github/tzt/testagain/coord
 执行对象有：
 - package
   - 使用相对的 package 名。如 . ./...
   - 绝对的 package 名。要求必须是 url 那种包名，不能是一两个单词那种
     可以是github/tzt/testagain，不可以是testagain，不可以是
+
+
+命令	含义
+- `go test`/`go test .`	测试当前目录所在的包
+- go test ./point	测试当前目录下 point 子目录的包
+- go test ./...	递归测试当前目录及所有子目录的包
+- go test ./point ./other	同时测试多个指定的包
+
+
+    
 
 > 说明：
 > - `-v` 输出详细日志；`-run`/`-bench` 接收正则，`^Name$` 表示精确匹配。
