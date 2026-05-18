@@ -1,3 +1,3 @@
-module testagain
+module github/tzt/testagain
 
 go 1.26.1
