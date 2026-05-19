@@ -54,3 +54,9 @@ func TestAddPoint(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkAddPoint(b *testing.B) {
+	for b.Loop() {
+		coordinate.AddPoint(coordinate.Point{1, 2}, coordinate.Point{3, 4})
+	}
+}

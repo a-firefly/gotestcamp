@@ -85,6 +85,15 @@
   ```
 
 #### 性能测试
+
+一个对比记忆法
+flag 类型	例子	可省略值吗
+布尔型	-v、-race、-cover	✅ 可以单独写
+字符串/数值型	-bench、-run、-count、-timeout	❌ 必须带值
+
+go test -bench=Bench -v ./coord 默认行为是：先跑所有单元测试（TestXxx），再跑匹配的基准测试（BenchmarkXxx）。
+
+
 - 执行指定文件中的指定测试函数(单个、或一类函数)
   ```bash
   # 单个：精确匹配
