@@ -20,13 +20,13 @@
   - ./coord
   - ./...
 包的导入路径：
-  - github/tzt/testagain
-  - github/tzt/testagain/coord
+  - github/a-firefly/gotestcamp
+  - github/a-firefly/gotestcamp/coord
 执行对象有：
 - package
   - 使用相对的 package 名。如 . ./...
   - 绝对的 package 名。要求必须是 url 那种包名，不能是一两个单词那种
-    可以是github/tzt/testagain，不可以是testagain，不可以是
+    可以是github/a-firefly/gotestcamp，不可以是testagain，不可以是
 
 
 命令	含义
