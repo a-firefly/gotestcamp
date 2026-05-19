@@ -3,7 +3,7 @@ package coordinate_test
 import (
 	"testing"
 
-	"github/tzt/testagain/coord"
+	"github.com/a-firefly/gotestcamp/coord"
 )
 
 func TestAddPoint(t *testing.T) {
