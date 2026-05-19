@@ -11,7 +11,6 @@ func AddInt(x, y int) int {
 	return x + y
 }
 
-// sdsf 师德师风
 func AddString(x, y string) string {
 	return x + y
 }

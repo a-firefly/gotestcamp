@@ -9,11 +9,27 @@
 
 ### 测试命令
 
-## go test + 相对路径/包的导入路径
+- 面向 package (官方推荐)
+  不需要关心代码中的包依赖
+- 面向 测试文件(xxx_test.go)
+  需要关心同package 的其它文件
+
+
+#### 黑色测试、白盒测试
+- 白盒测试(推荐)：测试文件和被测文件 package 相同
+  测试被别人使用的行为
+  通过 `import` 引用被测文件，`go test`命令中不用列出被测文件
+- 黑盒测试：测试文件和被测文件 package 不同
+  深入被测文件内部实现细节
+  不需要通过 `import` 引用被测文件，`go test`的文件模式下，需要列出被测文件
+
+**go test + 相对路径/包的导入路径/文件路径**
 - `go test`本质上是要测试 `package`
 - `go test 相对路径`要测试的是相对路径下的`package`
 - `go test 包的导入路径`要测试的是 `包的导入路径`所定位到的`package`
 
+- `go test 文件路径`要测试的是指定的源代码
+  `import` 的 `package` 不需要在 `go test` 中列出，同`package`的其他文件需要列出
 
 相对路径：
   - .
@@ -29,7 +45,7 @@
     可以是github/a-firefly/gotestcamp，不可以是testagain，不可以是
 
 
-命令	含义
+### 常用命令与解释
 - `go test`/`go test .`	测试当前目录所在的包
 - go test ./point	测试当前目录下 point 子目录的包
 - go test ./...	递归测试当前目录及所有子目录的包
