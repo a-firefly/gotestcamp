@@ -1,3 +1,3 @@
-module github.com/a-firefly/gotestcamp
+module gotestcamp
 
 go 1.26.1

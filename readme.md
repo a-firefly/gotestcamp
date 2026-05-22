@@ -36,14 +36,13 @@
   - ./coord
   - ./...
 包的导入路径：
-  - github/a-firefly/gotestcamp
-  - github/a-firefly/gotestcamp/coord
+  - gotestcamp
+  - gotestcamp/coord
+    这是 package coordinate 的导入路径
 执行对象有：
 - package
   - 使用相对的 package 名。如 . ./...
-  - 绝对的 package 名。要求必须是 url 那种包名，不能是一两个单词那种
-    可以是github/a-firefly/gotestcamp，不可以是testagain，不可以是
-
+    `package name` 可以是`gotestcamp`，也可以是`github/a-firefly/gotestcamp`
 
 ### 常用命令与解释
 - `go test`/`go test .`	测试当前目录所在的包
@@ -59,6 +58,14 @@
 > - 跑基准测试时强烈建议加 `-run=^$`，否则会先把所有单元测试也跑一遍。
 > - 单文件测试需要把"测试文件 + 被测源文件"一起列出，否则会因找不到符号而编译失败；更常用的方式是直接以包为单位执行。
 > - `-coverpkg=./...` 可让 A 包的测试统计 B 包代码的覆盖率，适合做整体项目覆盖率统计。
+
+**go test命令会将每个TestXxx函数放在单独的goroutine中执行，保持相互之间的隔离性。**
+**go test命令会将每个TestXxx函数放在单独的goroutine中执行，保持相互之间的隔离性。**
+
+#### subtest
+- 独立的错误处理逻辑 ??
+- 独立的 goroutine
+- 指定具体定测试用例 go test -run=TestAdd/Zero .
 
 #### 单元测试
 - 执行指定文件中的指定测试函数(单个、或一类函数)
@@ -83,6 +90,29 @@
   ```bash
   go test -v ./...
   ```
+
+  t.Errorf 同 gorountine 后续的代码仍然会执行
+  t.Fatalf 同 gorountine 后续的代码仍然会执行
+
+### 本地目录模式、包列表模式
+Go test runs in two different modes
+- local directory mode
+- package list mode
+  会被缓存
+
+
+#### 缓存测试结果
+- 以单个package为单位进行缓存
+  编译后的二进制未改变，再次执行相同的测试变量会取缓存
+  只修改注释的话，不会导致编译后的二进制改变
+- 相同的命令才会缓存
+  `go test .` 和 `go test -v .` 不同
+  `go test . -v` 和 `go test -v .` 相同
+
+##### 指定文件列表测试
+**不会缓存测试结果**
+go test -v point_test.go
+go test -v ./coord/point_test.go
 
 #### 性能测试
 
@@ -113,6 +143,8 @@ go test -bench=Bench -v ./coord 默认行为是：先跑所有单元测试（Tes
   ```bash
   go test -run=^$ -bench=. -benchmem ./...
   ```
+
+## 示例测试
 
 #### 覆盖率测试
 - 指定文件的测试覆盖率
@@ -149,3 +181,9 @@ go test -bench=Bench -v ./coord 默认行为是：先跑所有单元测试（Tes
   ```
 
 #### 测试样例
+
+# 为啥会报错: go test coordinate
+# coordinate
+package coordinate is not in std (/usr/local/go/src/coordinate)
+FAIL    coordinate [setup failed]
+FAIL

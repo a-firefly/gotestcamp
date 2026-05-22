@@ -3,7 +3,7 @@ package coordinate_test
 import (
 	"testing"
 
-	"github.com/a-firefly/gotestcamp/coord"
+	"gotestcamp/coord"
 )
 
 func TestAddPoint(t *testing.T) {
@@ -41,8 +41,8 @@ func TestAddPoint(t *testing.T) {
 		{
 			name: "same",
 			p1:   coordinate.Point{1, 2},
-			p2:   coordinate.Point{1, 2},
-			want: coordinate.Point{2, 4},
+			p2:   coordinate.Point{3, 4},
+			want: coordinate.Point{4, 6},
 		},
 	}
 	for _, tt := range tests {
