@@ -187,3 +187,6 @@ go test -bench=Bench -v ./coord 默认行为是：先跑所有单元测试（Tes
 package coordinate is not in std (/usr/local/go/src/coordinate)
 FAIL    coordinate [setup failed]
 FAIL
+
+## 性能测试
+基准测试
